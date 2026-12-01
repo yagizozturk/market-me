@@ -7,22 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
-import { signInWithEmail, signInWithGoogle } from "@/lib/actions/auth";
-
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="size-4">
-      <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.3 14.6 2.3 12 2.3 6.7 2.3 2.4 6.6 2.4 12s4.3 9.7 9.6 9.7c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z" />
-    </svg>
-  );
-}
+import { signInWithEmail } from "@/lib/actions/auth";
 
 export function LoginForm({ authError }: { authError: boolean }) {
   const [email, setEmail] = useState("");
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const [googlePending, startGoogle] = useTransition();
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -54,7 +44,7 @@ export function LoginForm({ authError }: { authError: boolean }) {
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>Sign in</CardTitle>
-        <CardDescription>No password needed.</CardDescription>
+        <CardDescription>We&apos;ll email you a sign-in link. No password needed.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {authError && (
@@ -62,22 +52,6 @@ export function LoginForm({ authError }: { authError: boolean }) {
             That sign-in link is invalid or expired. Please try again.
           </p>
         )}
-        <Button
-          variant="outline"
-          disabled={googlePending}
-          onClick={() =>
-            startGoogle(async () => {
-              const res = await signInWithGoogle();
-              if (res && "error" in res) toast.error(res.error);
-            })
-          }
-        >
-          <GoogleIcon />
-          Continue with Google
-        </Button>
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <Separator className="flex-1" /> or <Separator className="flex-1" />
-        </div>
         <form onSubmit={onSubmit} className="flex flex-col gap-3">
           <div className="grid gap-1.5">
             <Label htmlFor="email">Email</Label>

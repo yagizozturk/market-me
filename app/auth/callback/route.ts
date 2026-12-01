@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-/** Handles the redirect from the magic link and from Google OAuth (PKCE code exchange). */
+/** Handles the redirect from the magic link (PKCE code exchange). */
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");

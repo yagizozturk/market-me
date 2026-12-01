@@ -25,16 +25,6 @@ export async function signInWithEmail(email: string): Promise<{ ok: true } | { e
   return { ok: true };
 }
 
-export async function signInWithGoogle(): Promise<{ error: string } | never> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: `${await siteUrl()}/auth/callback` },
-  });
-  if (error || !data.url) return { error: error?.message ?? "Could not start Google sign-in." };
-  redirect(data.url);
-}
-
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();

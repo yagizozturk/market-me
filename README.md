@@ -4,7 +4,7 @@ App owners enter the numbers they already have in **GA4, Google Search Console a
 interprets them with a rule engine and tells you what to do this week. Premium: an AI growth report (Claude).
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · shadcn/ui (Base UI) · Recharts ·
-Supabase (Auth + Postgres, RLS) · react-hook-form + zod · Anthropic SDK · Vitest.
+Supabase (magic-link Auth + Postgres, RLS) · react-hook-form + zod · Anthropic SDK · Vitest.
 
 ## Setup
 
@@ -14,7 +14,7 @@ Supabase (Auth + Postgres, RLS) · react-hook-form + zod · Anthropic SDK · Vit
 4. Supabase → Authentication:
    - URL configuration: Site URL = your app URL; add `http://localhost:3000/auth/callback` and
      `https://<your-domain>/auth/callback` to Redirect URLs.
-   - Providers: Email (magic link) is on by default. Enable Google with an OAuth client ID/secret.
+   - Providers: only Email (magic link) is used, and it is on by default.
 5. `npm run dev`
 
 ## Scripts
