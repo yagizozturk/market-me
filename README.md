@@ -12,10 +12,10 @@ Supabase (magic-link Auth + Postgres, RLS) · react-hook-form + zod · Anthropic
 2. Copy `.env.example` to `.env.local` and fill it in.
 3. Run `supabase/migrations/0001_init.sql` in your Supabase project (SQL editor or `supabase db push`).
 4. Supabase → Authentication:
-   - URL configuration: Site URL = your app URL; add `http://localhost:3000/auth/callback` and
+   - URL configuration: Site URL = your app URL; add `http://localhost:3001/auth/callback` and
      `https://<your-domain>/auth/callback` to Redirect URLs.
    - Providers: only Email (magic link) is used, and it is on by default.
-5. `npm run dev`
+5. `npm run dev` → http://localhost:3001
 
 ## Scripts
 
